@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IFFY CUTZ | Barber Shop on Romford Road</title>
+  <meta name="description" content="IFFY CUTZ barber shop at 647 Romford Road, London E12 5AD. Skin fades, tapers, beard trims, scissor cuts, kids cuts and hair colouring." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f1eadf;
+      color: #191512;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, iframe {
+      max-width: 100%;
+      display: block;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.13;
+      z-index: 100;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(0,0,0,.22) 0 1px, transparent 1px),
+        radial-gradient(circle at 70% 60%, rgba(0,0,0,.16) 0 1px, transparent 1px);
+      background-size: 19px 19px, 31px 31px;
+      mix-blend-mode: multiply;
+    }
+
+    .topbar {
+      background: #191512;
+      color: #f1eadf;
+      padding: 10px 5vw;
+      font-size: 13px;
+      letter-spacing: .4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topbar span:first-child {
+      color: #d49a38;
+      font-weight: 800;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(241,234,223,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid #191512;
+    }
+
+    nav {
+      max-width: 1240px;
+      margin: auto;
+      padding: 14px 24px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+    }
+
+    .mark {
+      width: 64px;
+      height: 64px;
+      border: 2px solid #191512;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+      font-size: 19px;
+      letter-spacing: -1px;
+      background: #d49a38;
+      box-shadow: 6px 6px 0 #191512;
+    }
+
+    .brand {
+      line-height: .95;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -2.5px;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #6b5d4d;
+      font-weight: 800;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .menu-icon {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 2px solid #191512;
+      background: #f1eadf;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 #191512;
+    }
+
+    .menu-icon span {
+      width: 23px;
+      height: 2px;
+      background: #191512;
+      transition: .25s ease;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: end;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    .nav-links a {
+      position: relative;
+    }
+
+    .nav-links a:not(.btn)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: #d49a38;
+      transition: .25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #191512;
+      color: #f1eadf;
+      border: 2px solid #191512;
+      padding: 13px 20px;
+      font-size: 13px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      box-shadow: 5px 5px 0 #d49a38;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 #d49a38;
+    }
+
+    .btn.gold {
+      background: #d49a38;
+      color: #191512;
+      box-shadow: 5px 5px 0 #191512;
+    }
+
+    .btn.gold:hover {
+      box-shadow: 2px 2px 0 #191512;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      grid-template-columns: minmax(24px, 1fr) minmax(0, 1240px) minmax(24px, 1fr);
+      background:
+        linear-gradient(90deg, rgba(241,234,223,.90) 0%, rgba(241,234,223,.70) 40%, rgba(25,21,18,.18) 100%),
+        url('image(62).png') center/cover;
+      border-bottom: 2px solid #191512;
+    }
+
+    .hero-inner {
+      grid-column: 2;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 42px;
+      align-items: center;
+      padding: 76px 0;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #191512;
+      color: #f1eadf;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+      transform: rotate(-1deg);
+    }
+
+    .kicker::before {
+      content: "✂";
+      color: #d49a38;
+      font-size: 18px;
+    }
+
+    h1 {
+      font-size: clamp(52px, 8vw, 104px);
+      line-height: .83;
+      letter-spacing: -6px;
+      text-transform: uppercase;
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    h1 span {
+      color: transparent;
+      -webkit-text-stroke: 2px #191512;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      font-size: 19px;
+      color: #40372e;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 680px;
+    }
+
+    .stat {
+      background: rgba(241,234,223,.9);
+      border: 2px solid #191512;
+      padding: 18px;
+      box-shadow: 5px 5px 0 rgba(25,21,18,.18);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 31px;
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #6b5d4d;
+      text-transform: uppercase;
+    }
+
+    .side-ticket {
+      align-self: end;
+      background: #191512;
+      color: #f1eadf;
+      border: 2px solid #191512;
+      padding: 28px;
+      box-shadow: 10px 10px 0 #d49a38;
+      transform: rotate(1deg);
+      max-width: 430px;
+      margin-left: auto;
+    }
+
+    .side-ticket h2 {
+      font-size: 32px;
+      line-height: 1;
+      letter-spacing: -1.4px;
+      margin-bottom: 16px;
+    }
+
+    .side-ticket p {
+      color: #d8ccbd;
+      margin-bottom: 18px;
+    }
+
+    .ticket-list {
+      list-style: none;
+      border-top: 1px solid rgba(255,255,255,.18);
+    }
+
+    .ticket-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,.18);
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .ticket-list span:last-child {
+      color: #d49a38;
+      text-align: right;
+      font-weight: 800;
+    }
+
+    section {
+      padding: 84px 24px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 42px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(36px, 6vw, 72px);
+      line-height: .9;
+      letter-spacing: -4px;
+      text-transform: uppercase;
+    }
+
+    .section-head p {
+      color: #5b4f43;
+      font-size: 18px;
+      max-width: 620px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      grid-column: span 4;
+      min-height: 260px;
+      border: 2px solid #191512;
+      background: #fff8ec;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: .25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:nth-child(2), .service-card:nth-child(5) {
+      background: #191512;
+      color: #f1eadf;
+    }
+
+    .service-card:nth-child(3) {
+      grid-column: span 4;
+      background: #d49a38;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px) rotate(-.4deg);
+      box-shadow: 8px 8px 0 #191512;
+    }
+
+    .service-card small {
+      font-size: 13px;
+      font-weight: 950;
+      letter-spacing: 1px;
+      color: #8a6220;
+    }
+
+    .service-card:nth-child(2) small, .service-card:nth-child(5) small {
+      color: #d49a38;
+    }
+
+    .service-card h3 {
+      font-size: 31px;
+      line-height: .95;
+      letter-spacing: -1.4px;
+      margin: 18px 0 12px;
+      text-transform: uppercase;
+    }
+
+    .service-card p {
+      color: inherit;
+      opacity: .82;
+    }
+
+    .barber-pole {
+      background: #191512;
+      color: #f1eadf;
+      overflow: hidden;
+      border-block: 2px solid #191512;
+      white-space: nowrap;
+    }
+
+    .barber-pole span {
+      display: inline-block;
+      padding: 18px 0;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      animation: slide 24s linear infinite;
+    }
+
+    @keyframes slide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .about {
+      background: #191512;
+      color: #f1eadf;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .photo-stack {
+      position: relative;
+      min-height: 570px;
+    }
+
+    .photo-main, .photo-small {
+      position: absolute;
+      border: 2px solid #f1eadf;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .photo-main {
+      inset: 0 70px 50px 0;
+      background-image:
+        linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.25)),
+        url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80');
+    }
+
+    .photo-small {
+      right: 0;
+      bottom: 0;
+      width: 46%;
+      height: 42%;
+      background-image:
+        linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.25)),
+        url('https://images.unsplash.com/photo-1622288432450-277d0fef5ed6?auto=format&fit=crop&w=900&q=80');
+      box-shadow: -8px -8px 0 #d49a38;
+    }
+
+    .about-text .kicker {
+      background: #d49a38;
+      color: #191512;
+    }
+
+    .about-text h2 {
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: .9;
+      letter-spacing: -4px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .about-text p {
+      color: #d8ccbd;
+      font-size: 17px;
+      margin-bottom: 18px;
+    }
+
+    .rules {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 26px 0;
+    }
+
+    .rule {
+      border: 1px solid rgba(255,255,255,.16);
+      padding: 16px;
+      color: #f1eadf;
+      background: rgba(255,255,255,.04);
+      font-weight: 800;
+    }
+
+    .reviews {
+      background: #f1eadf;
+    }
+
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .score-card {
+      background: #d49a38;
+      border: 2px solid #191512;
+      padding: 28px;
+      box-shadow: 8px 8px 0 #191512;
+      position: sticky;
+      top: 120px;
+    }
+
+    .score-card strong {
+      font-size: 88px;
+      line-height: .8;
+      letter-spacing: -6px;
+      display: block;
+    }
+
+    .score-card span {
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .review {
+      background: #fff8ec;
+      border: 2px solid #191512;
+      padding: 24px;
+      transition: .25s ease;
+    }
+
+    .review:hover {
+      transform: translateX(6px);
+      box-shadow: 6px 6px 0 rgba(25,21,18,.22);
+    }
+
+    .stars {
+      color: #d49a38;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      font-weight: 950;
+    }
+
+    .review p {
+      font-size: 16px;
+      color: #302820;
+    }
+
+    .review small {
+      display: block;
+      margin-top: 14px;
+      color: #6b5d4d;
+      font-weight: 800;
+    }
+
+    .contact {
+      background: #101010;
+      color: #f1eadf;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 42px;
+      align-items: start;
+    }
+
+    .contact h2 {
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: .85;
+      letter-spacing: -5px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .contact p {
+      color: #d8ccbd;
+      font-size: 17px;
+      margin-bottom: 22px;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .contact-info div {
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 17px;
+      background: rgba(255,255,255,.04);
+    }
+
+    .contact-info strong {
+      display: block;
+      color: #d49a38;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      font-size: 13px;
+    }
+
+    .contact-panel {
+      display: grid;
+      gap: 16px;
+    }
+
+    form {
+      background: #f1eadf;
+      color: #191512;
+      border: 2px solid #d49a38;
+      padding: 28px;
+    }
+
+    label {
+      display: block;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 2px solid #191512;
+      background: #fff8ec;
+      padding: 14px;
+      margin-bottom: 16px;
+      font: inherit;
+      border-radius: 0;
+    }
+
+    textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    form .btn {
+      width: 100%;
+    }
+
+    .map-card {
+      border: 2px solid #d49a38;
+      overflow: hidden;
+    }
+
+    .map-card iframe {
+      width: 100%;
+      height: 285px;
+      border: 0;
+      filter: grayscale(1) contrast(1.15);
+    }
+
+    footer {
+      background: #191512;
+      color: #d8ccbd;
+      border-top: 2px solid #d49a38;
+      padding: 30px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner strong {
+      display: block;
+      color: #fff;
+      font-size: 22px;
+      letter-spacing: -1px;
+      margin-bottom: 4px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      border: 1px solid rgba(255,255,255,.18);
+      padding: 10px 14px;
+      font-weight: 900;
+      color: #f1eadf;
+      transition: .25s ease;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: .8px;
+    }
+
+    .socials a:hover {
+      background: #d49a38;
+      color: #191512;
+      border-color: #d49a38;
+      transform: translateY(-3px);
+    }
+
+    .floating-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 58px;
+      height: 58px;
+      background: #25d366;
+      color: #101010;
+      border: 2px solid #101010;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      z-index: 45;
+      font-weight: 950;
+      box-shadow: 5px 5px 0 rgba(0,0,0,.35);
+      transition: .25s ease;
+    }
+
+    .floating-wa:hover {
+      transform: translateY(-4px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: rise .8s ease forwards;
+    }
+
+    .d1 { animation-delay: .12s; }
+    .d2 { animation-delay: .24s; }
+    .d3 { animation-delay: .36s; }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1020px) {
+      nav {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .menu-icon {
+        display: flex;
+      }
+
+      .menu-toggle:checked + .menu-icon span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .menu-toggle:checked + .menu-icon span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle:checked + .menu-icon span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 20px;
+        right: 20px;
+        display: grid;
+        gap: 8px;
+        background: #f1eadf;
+        border: 2px solid #191512;
+        padding: 14px;
+        box-shadow: 6px 6px 0 #191512;
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: .25s ease;
+      }
+
+      .nav-links a {
+        padding: 13px;
+        background: #fff8ec;
+        border: 1px solid rgba(25,21,18,.18);
+      }
+
+      .nav-links .btn {
+        text-align: center;
+      }
+
+      .menu-toggle:checked ~ .nav-links {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .hero-inner,
+      .about-grid,
+      .reviews-layout,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .side-ticket {
+        margin-left: 0;
+        max-width: 620px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .service-card,
+      .service-card:nth-child(3) {
+        grid-column: auto;
+      }
+
+      .score-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .topbar {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        padding: 14px 18px;
+        gap: 14px;
+      }
+
+      .mark {
+        width: 52px;
+        height: 52px;
+        font-size: 16px;
+        box-shadow: 4px 4px 0 #191512;
+      }
+
+      .brand strong {
+        font-size: 28px;
+        letter-spacing: -1.5px;
+      }
+
+      .brand span {
+        font-size: 10px;
+      }
+
+      .hero {
+        grid-template-columns: 20px 1fr 20px;
+      }
+
+      .hero-inner {
+        padding: 58px 0;
+      }
+
+      h1 {
+        font-size: clamp(48px, 15vw, 68px);
+        letter-spacing: -3.5px;
+      }
+
+      h1 span {
+        -webkit-text-stroke: 1.4px #191512;
+      }
+
+      .hero-copy,
+      .section-head p,
+      .about-text p,
+      .contact p {
+        font-size: 16px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .stats,
+      .section-head,
+      .services-grid,
+      .rules {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 62px 20px;
+      }
+
+      .section-head h2,
+      .about-text h2,
+      .contact h2 {
+        letter-spacing: -2.4px;
+      }
+
+      .photo-stack {
+        min-height: 410px;
+      }
+
+      .photo-main {
+        inset: 0 35px 45px 0;
+      }
+
+      .photo-small {
+        width: 58%;
+        height: 38%;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .socials {
+        width: 100%;
+      }
+
+      .socials a {
+        flex: 1;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .brand span {
+        display: none;
+      }
+
+      .brand strong {
+        font-size: 24px;
+      }
+
+      .menu-icon {
+        width: 42px;
+        height: 42px;
+        box-shadow: 3px 3px 0 #191512;
+      }
+
+      .side-ticket,
+      .service-card,
+      .review,
+      form {
+        padding: 22px;
+      }
+
+      .ticket-list li {
+        display: block;
+      }
+
+      .ticket-list span {
+        display: block;
+      }
+
+      .ticket-list span:last-child {
+        text-align: left;
+        margin-top: 4px;
+      }
+
+      .score-card strong {
+        font-size: 68px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <div class="topbar">
+    <span>Open today · Closes 7pm</span>
+    <span>647 Romford Road, London E12 5AD · 07438 638510</span>
+  </div>
+
+  <header>
+    <nav>
+      <a href="#home" class="mark" aria-label="IFFY CUTZ home">IC</a>
+      <a href="#home" class="brand">
+        <strong>IFFY CUTZ</strong>
+        <span>Barber shop · East London</span>
+      </a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+      <label for="menu-toggle" class="menu-icon" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <div class="nav-links">
+        <a href="#services">Cuts</a>
+        <a href="#about">The Shop</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Visit</a>
+        <a class="btn gold" href="https://iffycutz.booksy.com" target="_blank" rel="noopener">Book Online</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="kicker reveal">Romford Road barber shop</div>
+          <h1 class="reveal d1">Cuts with <span>patience</span>, not panic.</h1>
+          <p class="hero-copy reveal d2">
+            IFFY CUTZ is for people who care about the details — the blend, the shape, the beard line, the finish, and the feeling when you step out the chair knowing it was done properly.
+          </p>
+          <div class="hero-actions reveal d3">
+            <a href="https://iffycutz.booksy.com" target="_blank" rel="noopener" class="btn gold">Book on Booksy</a>
+            <a href="tel:07438638510" class="btn">Call the shop</a>
+          </div>
+          <div class="stats reveal d3">
+            <div class="stat"><strong>4.9</strong><span>Google rating</span></div>
+            <div class="stat"><strong>58</strong><span>Reviews</span></div>
+            <div class="stat"><strong>E12</strong><span>Romford Road</span></div>
+          </div>
+        </div>
+
+        <aside class="side-ticket reveal d2">
+          <h2>Before the clippers start, the style gets understood.</h2>
+          <p>That is the whole difference. Good barbering is not rushing through heads — it is listening, checking, cutting, refining.</p>
+          <ul class="ticket-list">
+            <li><span>Walk-ins</span><span>When available</span></li>
+            <li><span>Booking</span><span>Booksy</span></li>
+            <li><span>Phone</span><span>07438 638510</span></li>
+            <li><span>Address</span><span>647 Romford Rd</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pick the cut. Keep the standard.</h2>
+          <p>This layout is built to feel more like a real local barber brand: bold, textured, a little old-school, but still clean enough to sell bookings on mobile.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div><small>01 / FADE WORK</small><h3>Skin fades</h3></div>
+            <p>Clean blend, sharp edges, smooth transition and a finish that actually holds its shape.</p>
+          </article>
+          <article class="service-card">
+            <div><small>02 / CLEAN EVERYDAY CUTS</small><h3>Taper fades</h3></div>
+            <p>Fresh without doing too much. The kind of cut that works for school, work, gym and everything after.</p>
+          </article>
+          <article class="service-card">
+            <div><small>03 / FULL SERVICE</small><h3>Hair & beard</h3></div>
+            <p>The haircut and beard handled together so the whole look actually matches.</p>
+          </article>
+          <article class="service-card">
+            <div><small>04 / LONGER STYLES</small><h3>Scissor cuts</h3></div>
+            <p>Shape, texture and control for longer hair where clippers alone are not enough.</p>
+          </article>
+          <article class="service-card">
+            <div><small>05 / YOUNGER CLIENTS</small><h3>Kids' cuts</h3></div>
+            <p>A calmer chair experience, clean finish and a style parents can actually keep tidy.</p>
+          </article>
+          <article class="service-card">
+            <div><small>06 / CUSTOM WORK</small><h3>Colouring</h3></div>
+            <p>Dyeing, bleach, highlights and custom colour work for clients who want something bolder.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="barber-pole">
+      <span>Skin fades · Tapers · Hair & beard · Scissor cuts · Kids' cuts · Colouring · Book online · IFFY CUTZ · Skin fades · Tapers · Hair & beard · Scissor cuts · Kids' cuts · Colouring · Book online · IFFY CUTZ ·</span>
+    </div>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="photo-stack" aria-label="Barber shop photos">
+          <div class="photo-main"></div>
+          <div class="photo-small"></div>
+        </div>
+
+        <div class="about-text">
+          <div class="kicker">Not a rushed chair</div>
+          <h2>Built on detail, not noise.</h2>
+          <p>Iffy Cutz has the kind of reviews that matter: people mention professionalism, fades, custom cuts and actually listening to customers. That tells you the brand is not just selling haircuts — it is selling trust in the chair.</p>
+          <p>This version leans into that: less generic “premium barber” nonsense, more personality, more local identity, more punch.</p>
+          <div class="rules">
+            <div class="rule">Ask before cutting</div>
+            <div class="rule">Check the shape</div>
+            <div class="rule">Respect the detail</div>
+            <div class="rule">Finish properly</div>
+          </div>
+          <a href="https://iffycutz.booksy.com" target="_blank" rel="noopener" class="btn gold">Reserve a slot</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="container reviews-layout">
+        <div class="score-card">
+          <strong>4.9</strong>
+          <span>from 58 Google reviews</span>
+          <p style="margin-top:16px; color:#302820;">A strong rating should not hide in tiny text. It belongs up front where new customers can see the proof quickly.</p>
+        </div>
+
+        <div class="review-list">
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <p>“Just had a first haircut at Iffy's and really enjoyed the detail and experience.”</p>
+            <small>Google review</small>
+          </article>
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <p>“The staff were friendly and the service was excellent.”</p>
+            <small>Google review</small>
+          </article>
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <p>“He’s a real perfectionist in the best way possible — he’ll ask and double-check what you want before he starts.”</p>
+            <small>Google review summary</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="kicker">Visit or book</div>
+          <h2>Your chair is waiting.</h2>
+          <p>Book online through Booksy, call the shop, or come down to Romford Road. For the safest slot, booking first is the grown-man move.</p>
+          <div class="contact-info">
+            <div><strong>Phone</strong><a href="tel:07438638510">07438 638510</a></div>
+            <div><strong>Address</strong>647 Romford Road, London E12 5AD</div>
+            <div><strong>Booksy</strong><a href="https://iffycutz.booksy.com" target="_blank" rel="noopener">iffycutz.booksy.com</a></div>
+          </div>
+        </div>
+
+        <div class="contact-panel">
+          <form name="iffy-cutz-enquiry" method="POST" data-netlify="true">
+            <input type="hidden" name="form-name" value="iffy-cutz-enquiry" />
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" placeholder="Your phone number" required />
+
+            <label for="service">Service</label>
+            <select id="service" name="service">
+              <option>Skin fade</option>
+              <option>Taper fade</option>
+              <option>Hair & beard</option>
+              <option>Scissor cut</option>
+              <option>Kids' cut</option>
+              <option>Hair colouring</option>
+            </select>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us what you want"></textarea>
+
+            <button class="btn gold" type="submit">Send enquiry</button>
+          </form>
+
+          <div class="map-card">
+            <iframe title="IFFY CUTZ map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=647%20Romford%20Road%2C%20London%20E12%205AD&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>IFFY CUTZ</strong>
+        <span>© 2026 IFFY CUTZ. Barber shop website concept.</span>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/iffycutz/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@iffycutz" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@IFFYCUTZ" target="_blank" rel="noopener">Youtube</a>
+        <a href="https://iffycutz.booksy.com" target="_blank" rel="noopener">Booksy</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/447438638510" class="floating-wa" target="_blank" rel="noopener" aria-label="Message IFFY CUTZ on WhatsApp">WA</a>
+</body>
+</html>
